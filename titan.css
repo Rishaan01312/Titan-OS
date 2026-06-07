@@ -1,0 +1,590 @@
+/* ============================================================
+   TITAN‑OS — FULL SYSTEM UI STYLESHEET
+   ============================================================ */
+
+/* GLOBAL RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  user-select: none;
+  font-family: "Consolas", monospace;
+}
+
+body {
+  background: black;
+  overflow: hidden;
+  color: #dffaff;
+}
+
+/* ============================================================
+   BOOT SCREEN
+   ============================================================ */
+
+.boot-screen {
+  position: fixed;
+  inset: 0;
+  background: #02040a;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  animation: bootFade 4s forwards;
+  z-index: 9999;
+}
+
+.boot-logo {
+  font-size: 4rem;
+  letter-spacing: 0.3em;
+  color: #00eaff;
+  text-shadow: 0 0 20px #00eaff;
+  animation: glitch 0.3s infinite;
+}
+
+.boot-loader {
+  margin-top: 40px;
+  width: 300px;
+  height: 6px;
+  background: #00111a;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid #00eaff55;
+}
+
+.boot-loader::after {
+  content: "";
+  display: block;
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #00eaff, #00ff95);
+  animation: loadBar 3s forwards;
+}
+
+@keyframes loadBar {
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes bootFade {
+  0% {
+    opacity: 1;
+  }
+
+  80% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes glitch {
+  0% {
+    transform: translate(0, 0);
+  }
+
+  20% {
+    transform: translate(-2px, 1px);
+  }
+
+  40% {
+    transform: translate(2px, -1px);
+  }
+
+  60% {
+    transform: translate(-1px, 2px);
+  }
+
+  80% {
+    transform: translate(1px, -2px);
+  }
+
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+/* ============================================================
+   SHUTDOWN SCREEN
+   ============================================================ */
+
+.shutdown-screen {
+  position: fixed;
+  inset: 0;
+  background: black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 99999;
+}
+
+.shutdown-box {
+  text-align: center;
+  color: #dffaff;
+}
+
+.shutdown-box h1 {
+  margin-bottom: 20px;
+  font-size: 1.6rem;
+  color: #00eaff;
+}
+
+#power-btn {
+  padding: 12px 30px;
+  background: #00eaff;
+  border: none;
+  border-radius: 8px;
+  color: #00111a;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+#power-btn:hover {
+  background: #00ffbf;
+}
+
+.fade-out {
+  animation: fadeToBlack 1.5s forwards;
+}
+
+@keyframes fadeToBlack {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+/* ============================================================
+   LOGIN / REGISTER
+   ============================================================ */
+
+.hidden {
+  display: none !important;
+}
+
+.hidden-input {
+  display: none !important;
+}
+
+.login-screen {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #020b1a, #041a33);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9000;
+}
+
+.login-box {
+  background: #010a14;
+  padding: 40px;
+  border-radius: 12px;
+  border: 1px solid #00eaff55;
+  box-shadow: 0 0 40px #00eaff33;
+  text-align: center;
+  width: 340px;
+}
+
+.login-box h1 {
+  color: #00eaff;
+  margin-bottom: 20px;
+  letter-spacing: 0.2em;
+}
+
+.login-box input {
+  width: 100%;
+  padding: 10px;
+  background: #00111a;
+  border: 1px solid #00eaff55;
+  border-radius: 6px;
+  color: #dffaff;
+  margin-bottom: 16px;
+  outline: none;
+}
+
+.login-box input:focus {
+  border-color: #00eaff;
+  box-shadow: 0 0 10px #00eaff55;
+}
+
+.login-box button {
+  width: 100%;
+  padding: 10px;
+  background: #00eaff;
+  border: none;
+  border-radius: 6px;
+  color: #00111a;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.login-box button:hover {
+  background: #00ffbf;
+}
+
+.secondary-btn {
+  background: #222 !important;
+  color: #dffaff !important;
+}
+
+.secondary-btn:hover {
+  background: #333 !important;
+}
+
+.delete-btn {
+  background: #ff4444 !important;
+  color: white !important;
+}
+
+.delete-btn:hover {
+  background: #ff2222 !important;
+}
+
+.error-text {
+  color: #ff6666;
+  font-size: 12px;
+  margin-top: 6px;
+  margin-bottom: 10px;
+  display: none;
+}
+
+/* ============================================================
+   DESKTOP + WALLPAPER
+   ============================================================ */
+
+.desktop {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+.wallpaper {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, #00111a, #000000);
+  overflow: hidden;
+}
+
+.wallpaper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(0, 255, 255, 0.15) 0px,
+      rgba(0, 255, 255, 0.15) 2px,
+      transparent 2px,
+      transparent 40px
+    ),
+    repeating-linear-gradient(
+      to right,
+      rgba(0, 255, 255, 0.15) 0px,
+      rgba(0, 255, 255, 0.15) 2px,
+      transparent 2px,
+      transparent 40px
+    );
+  animation: gridMove 10s linear infinite;
+  opacity: 0.4;
+}
+
+@keyframes gridMove {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(40px);
+  }
+}
+
+/* ============================================================
+   WINDOWS
+   ============================================================ */
+
+#windows {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.window {
+  position: absolute !important;
+  pointer-events: auto;
+  width: 500px;
+  height: 350px;
+  background: #020915;
+  border: 1px solid #00eaff55;
+  border-radius: 8px;
+  box-shadow: 0 0 20px #00eaff33;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.window-header {
+  background: linear-gradient(90deg, #041a33, #062a55);
+  padding: 8px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: grab;
+  color: #dffaff;
+  font-size: 0.9rem;
+}
+
+.window-header .controls {
+  display: flex;
+  gap: 8px;
+}
+
+.window-header .btn {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.btn.close {
+  background: #ff5252;
+}
+
+.btn.min {
+  background: #ffd54f;
+}
+
+.btn.max {
+  background: #00eaff;
+}
+
+.window-content {
+  flex: 1;
+  padding: 10px;
+  overflow: auto;
+  color: #dffaff;
+}
+
+.window-resize {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  right: 0;
+  bottom: 0;
+  cursor: nwse-resize;
+  background: #00eaff;
+}
+
+/* ============================================================
+   TASKBAR
+   ============================================================ */
+
+.taskbar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 42px;
+  background: #020b1aee;
+  border-top: 1px solid #00eaff33;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 12px;
+  z-index: 1000;
+}
+
+.start-btn {
+  background: #041a33;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #dffaff;
+  border: 1px solid #00eaff55;
+}
+
+.start-btn:hover {
+  background: #062a55;
+}
+
+.taskbar-apps {
+  display: flex;
+  gap: 10px;
+}
+
+.taskbar-app {
+  padding: 6px 12px;
+  background: #041a33;
+  border-radius: 6px;
+  border: 1px solid #00eaff55;
+  color: #dffaff;
+  cursor: pointer;
+}
+
+.taskbar-app:hover {
+  background: #062a55;
+}
+
+.taskbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #dffaff;
+  font-size: 0.9rem;
+}
+
+#user {
+  color: #00eaff;
+  font-weight: bold;
+}
+
+#bell.new {
+  color: #00eaff;
+  text-shadow: 0 0 10px #00eaff;
+}
+
+/* ============================================================
+   START MENU
+   ============================================================ */
+
+.start-menu {
+  position: absolute;
+  bottom: 42px;
+  left: 10px;
+  width: 220px;
+  background: #020915;
+  border: 1px solid #00eaff55;
+  border-radius: 8px;
+  box-shadow: 0 0 20px #00eaff33;
+  padding: 12px;
+  z-index: 2000;
+}
+
+.start-menu h3 {
+  color: #00eaff;
+  margin-bottom: 10px;
+}
+
+.start-menu ul {
+  list-style: none;
+}
+
+.start-menu li {
+  padding: 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  color: #dffaff;
+  transition: 0.2s;
+}
+
+.start-menu li:hover {
+  background: #041a33;
+}
+
+.start-menu hr {
+  border: none;
+  border-top: 1px solid #00eaff33;
+  margin: 8px 0;
+}
+
+/* ============================================================
+   NOTIFICATIONS
+   ============================================================ */
+
+.notifications {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 5000;
+}
+
+.notification {
+  background: #041a33;
+  border-left: 4px solid #00eaff;
+  padding: 10px;
+  border-radius: 6px;
+  color: #dffaff;
+  box-shadow: 0 0 10px #00eaff55;
+  animation: slideIn 0.4s ease;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(40px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* ============================================================
+   TERMINAL
+   ============================================================ */
+
+#terminal-output {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+#terminal-input {
+  background: #00111a;
+  border: 1px solid #00eaff55;
+  color: #dffaff;
+  outline: none;
+}
+
+/* ============================================================
+   BROWSER
+   ============================================================ */
+
+.browser-toolbar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.browser-toolbar input {
+  flex: 1;
+  padding: 8px;
+  background: #00111a;
+  border: 1px solid #00eaff55;
+  color: #dffaff;
+}
+
+.browser-toolbar button {
+  padding: 8px 14px;
+  background: #00eaff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.browser-toolbar button:hover {
+  background: #00ffbf;
+}
+
+/* ============================================================
+   SYSTEM MONITOR
+   ============================================================ */
+
+canvas {
+  background: #000814;
+  border: 1px solid #00eaff33;
+  border-radius: 6px;
+}

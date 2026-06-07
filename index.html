@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TITAN‑OS</title>
+
+  <link rel="stylesheet" href="titan.css">
+  <link rel-link rel="icon" type="image/png" href="favicon.png">
+  <script src="titan.js" defer></script>
+</head>
+
+<body>
+
+  <!-- ============================================================
+       BOOT SCREEN
+       ============================================================ -->
+
+  <div id="boot-screen" class="boot-screen">
+    <div class="boot-logo">TITAN‑OS</div>
+    <div class="boot-loader"></div>
+  </div>
+
+  <!-- ============================================================
+       SHUTDOWN SCREEN
+       ============================================================ -->
+
+  <div id="shutdown-screen" class="shutdown-screen hidden">
+    <div class="shutdown-box">
+      <h1>TITAN‑OS is powered off.</h1>
+      <button id="power-btn">Power TITAN‑OS</button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       LOGIN SCREEN
+       ============================================================ -->
+
+  <div id="login-screen" class="login-screen hidden">
+    <div class="login-box">
+
+      <h1 id="login-title">Welcome</h1>
+
+      <input
+        id="login-name"
+        type="text"
+        placeholder="Enter name"
+        autocomplete="off"
+      >
+
+      <input
+        id="login-input"
+        type="password"
+        placeholder="Enter password"
+        autocomplete="off"
+      >
+
+      <button id="login-btn">Login</button>
+
+      <button
+        id="register-toggle-btn"
+        class="secondary-btn"
+        style="margin-top: 10px;"
+      >
+        Create Account
+      </button>
+
+    </div>
+  </div>
+
+  <!-- ============================================================
+       REGISTER SCREEN
+       ============================================================ -->
+
+  <div id="register-screen" class="login-screen hidden">
+    <div class="login-box">
+
+      <h1>Create Account</h1>
+
+      <input
+        id="register-name"
+        type="text"
+        placeholder="Choose uname"
+        autocomplete="off"
+      >
+
+      <input
+        id="register-password"
+        type="password"
+        placeholder="Choose password"
+        autocomplete="off"
+      >
+
+      <input
+        id="register-confirm"
+        type="password"
+        placeholder="Confirm password"
+        autocomplete="off"
+      >
+
+      <div id="register-error" class="error-text"></div>
+
+      <div style="display:flex; flex-direction:column; gap:10px; margin-top:15px;">
+
+        <button id="register-btn">Register</button>
+
+        <button
+          id="register-back-btn"
+          class="secondary-btn"
+        >
+          Back to Login
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============================================================
+       DELETE ACCOUNT SCREEN
+       ============================================================ -->
+
+  <div id="delete-screen" class="login-screen hidden">
+    <div class="login-box">
+
+      <h1>Delete Account</h1>
+
+      <p style="margin-bottom:20px; color:#dffaff; font-size:14px;">
+        Enter your username and password to permanently delete your account.
+      </p>
+
+      <input
+        id="delete-name"
+        type="text"
+        placeholder="Username"
+        autocomplete="off"
+      >
+
+      <input
+        id="delete-password"
+        type="password"
+        placeholder="Password"
+        autocomplete="off"
+      >
+
+      <div id="delete-error" class="error-text"></div>
+
+      <div style="display:flex; flex-direction:column; gap:10px; margin-top:15px;">
+
+        <button
+          id="delete-account-btn"
+          class="delete-btn"
+        >
+          Delete My Account
+        </button>
+
+        <button
+          id="delete-back-btn"
+          class="secondary-btn"
+        >
+          Back
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============================================================
+       DESKTOP
+       ============================================================ -->
+
+  <div id="desktop" class="desktop hidden">
+
+    <!-- WALLPAPER -->
+    <div id="wallpaper" class="wallpaper"></div>
+
+    <!-- WINDOWS -->
+    <div id="windows"></div>
+
+    <!-- ============================================================
+         TASKBAR
+         ============================================================ -->
+
+    <div class="taskbar">
+
+      <div class="taskbar-left">
+        <div id="start-btn" class="start-btn">☰</div>
+      </div>
+
+      <div id="taskbar-apps" class="taskbar-apps"></div>
+
+      <div class="taskbar-right">
+
+        <span id="user"></span>
+
+        <span id="wifi">📶</span>
+
+        <span id="battery">🔋</span>
+
+        <span id="date"></span>
+
+        <span id="bell" style="cursor:pointer;">🔔</span>
+
+        <div id="clock"></div>
+
+      </div>
+
+    </div>
+
+    <!-- ============================================================
+         START MENU
+         ============================================================ -->
+
+    <div id="start-menu" class="start-menu hidden">
+
+      <h3>Applications</h3>
+
+      <ul>
+
+        <li data-app="terminal">Terminal</li>
+
+        <li data-app="explorer">File Explorer</li>
+
+        <li data-app="monitor">System Monitor</li>
+
+        <li data-app="browser">Web Browser</li>
+
+        <li data-app="settings">Settings</li>
+
+        <hr>
+
+        <li data-action="logout">Logout</li>
+
+        <li data-action="shutdown">Shutdown</li>
+
+      </ul>
+
+    </div>
+
+    <!-- ============================================================
+         NOTIFICATIONS
+         ============================================================ -->
+
+    <div id="notifications" class="notifications"></div>
+
+  </div>
+
+</body>
+</html>
